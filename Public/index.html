@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bell 5G Coverage Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📡</span>
+                <h1>Bell 5G Coverage</h1>
+            </div>
+            <div class="search-area">
+                <input type="text" id="searchInput" placeholder="Search city or address..." />
+                <button id="searchBtn" class="search-button">Find Coverage</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="info-card">
+                <h3>Coverage Types</h3>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="color-dot excellent"></span>
+                        <span>Excellent 5G</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot good"></span>
+                        <span>Good 5G</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot fair"></span>
+                        <span>Basic 5G</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-dot none"></span>
+                        <span>No 5G</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Network Stats</h3>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">Population Coverage</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1,200+</div>
+                        <div class="stat-label">Cell Towers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">45 Mbps</div>
+                        <div class="stat-label">Avg Speed</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Quick Search</h3>
+                <div class="quick-cities">
+                    <button class="city-btn" data-city="toronto">Toronto</button>
+                    <button class="city-btn" data-city="montreal">Montreal</button>
+                    <button class="city-btn" data-city="vancouver">Vancouver</button>
+                    <button class="city-btn" data-city="ottawa">Ottawa</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="map-section">
+            <div id="map"></div>
+            <div id="loading" class="loading-overlay" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading coverage data...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
